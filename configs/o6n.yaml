@@ -1,0 +1,33 @@
+# 已在 192.168.31.138 的 O6N 上确认 UART3 和设备地址。
+buses:
+  - name: USB1_Bus
+    type: usb1
+    address: /dev/serial/by-id/usb-Yuzuki_F101_Panel_Debug_2022123456-if00
+    frequency_hz: 10
+  - name: uart3
+    type: uart3
+    address: /dev/ttyAMA1
+    frequency_hz: 120
+
+devices:
+  - name: EyesLed
+    type: eyes_led
+    bus: USB1_Bus
+    addresses: [0, 1]
+    read_only: false
+  - name: servos
+    type: ft2915
+    bus: uart3
+    addresses: [12, 13, 14]
+    # 本配置用于采集，退出时也不会下发保持位置指令。
+    read_only: true
+  - name: imu
+    type: radxa_imu
+    bus: uart3
+    address: 200
+
+timing:
+  control_period_ms: 10
+  monitor_period_ms: 5
+  feedback_timeout_ms: 500
+  command_timeout_ms: 500

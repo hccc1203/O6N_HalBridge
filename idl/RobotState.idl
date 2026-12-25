@@ -1,0 +1,29 @@
+// 机器人状态主题 /RobotState 的类型。由 idlc 生成 Telemetry_RobotState 等结构。
+module Telemetry {
+    @final struct ServoFeedback {
+        octet id;                 // 舵机 ID
+        unsigned short position;  // 位置 tick，0..4095
+        short speed;              // 速度（有符号）
+    };
+    @final struct ImuState {
+        double gyro_deg_s[3];        // 三轴角速度 deg/s
+        double quaternion_wxyz[4];   // 四元数 w/x/y/z，无效时为 NaN
+        octet counter;
+        octet status;
+        octet valid;                 // 0 或 1
+    };
+    @final struct EyesState {
+        octet left_mode;    // 图案索引 0..6，255=未知
+        octet right_mode;
+    };
+    @final struct RobotState {
+        unsigned long long sequence_number;   // publisher 自增
+        octet safety_mode;             // 0=inhibited 1=ready 2=running 3=fault
+        ServoFeedback servo[3];
+        ImuState imu;
+        EyesState eyes;
+        // 电机预留，暂无设备，发 NaN
+        float motor_position_rad[10];
+        float motor_velocity_rad_s[10];
+    };
+};

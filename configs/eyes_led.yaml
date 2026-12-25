@@ -1,0 +1,11 @@
+buses:
+  - name: USB1_Bus
+    type: usb1
+    address: /dev/serial/by-id/usb-Yuzuki_F101_Panel_Debug_2022123456-if00
+    frequency_hz: 10
+devices:
+  - name: EyesLed
+    type: eyes_led
+    bus: USB1_Bus
+    addresses: [0, 1]
+    read_only: false

@@ -1,0 +1,9 @@
+module MotionControl {
+    @final struct DeviceCommand {
+        unsigned long long command_sequence;
+        unsigned short servo_position[3];   // 三个舵机目标位置，原始 tick 0..4095
+        octet screen_index;                 // 屏幕号 0 或 1
+        octet screen_pattern;               // 图案 0..6
+        float motor_position_rad;           // 电机目标位置（弧度），暂预留，无消费者
+    };
+};
