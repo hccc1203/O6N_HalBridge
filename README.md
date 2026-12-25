@@ -12,7 +12,7 @@
 
 ## 架构
 
-![O6N HAL Bridge 架构图](docs/O6N-HAL-Bridge.svg)
+![O6N HAL Bridge 架构图](docs/O6N-HAL-Bridge.png)
 
 五层分层，自下而上：
 
